@@ -1,0 +1,27 @@
+[project]
+name = "photo-recommender"
+version = "0.1.0"
+description = "Minimal recommender system"
+readme = "README.md"
+authors = [
+    { name = "lemon857" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "minio>=7.2.20",
+    "open-clip-torch>=4.3.0",
+    "pillow>=13.0.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]
+
+[project.scripts]
+training = "photo_recommender.training.main:main"
+serving = "photo_recommender.serving.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.15,<0.14.0"]
+build-backend = "uv_build"
