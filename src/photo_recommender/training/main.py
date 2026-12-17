@@ -5,7 +5,9 @@ from photo_recommender.common.config import TrainingSettings
 from photo_recommender.storage.postgres import create_postgres_engine
 from photo_recommender.storage.object_storage import create_minio_client
 from photo_recommender.training.etl import sync_all
-
+from photo_recommender.training.features.item_embeddings import (
+    generate_item_embeddings,
+)
 
 def main() -> None:
     settings = TrainingSettings() # pyright: ignore[reportCallIssue]
@@ -75,6 +77,13 @@ def main() -> None:
         )
 
         logging.info("ETL completed: %s", result)
+
+        count = generate_item_embeddings(
+            ml_db,
+            minio_client,
+        )
+
+        logging.info("Generated image embeddings: %d", count)
     finally:
         main_db.dispose()
         analytics_db.dispose()
