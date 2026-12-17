@@ -16,8 +16,8 @@ def main() -> None:
         settings.postgres_host,
         settings.postgres_port,
         settings.postgres_db,
-        settings.postgres_photos_view_user,
-        settings.postgres_photos_view_password,
+        settings.postgres_photos_ml_view_user,
+        settings.postgres_photos_ml_view_password,
     )
 
     analytics_db = create_postgres_engine(

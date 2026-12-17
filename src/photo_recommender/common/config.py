@@ -18,18 +18,8 @@ class TrainingSettings(PostgresSettings):
     postgres_db: str
     postgres_analytics_db: str
 
-    postgres_photos_view_user: str = Field(
-        validation_alias=AliasChoices(
-            "POSTGRES_PHOTOS_ML_VIEW_USER",
-            "POSTGRES_PHOTOS_VIEW_USER",
-        )
-    )
-    postgres_photos_view_password: SecretStr = Field(
-        validation_alias=AliasChoices(
-            "POSTGRES_PHOTOS_ML_VIEW_PASSWORD",
-            "POSTGRES_PHOTOS_VIEW_PASSWORD",
-        )
-    )
+    postgres_photos_ml_view_user: str
+    postgres_photos_ml_view_password: SecretStr
 
     postgres_analytics_view_user: str
     postgres_analytics_view_password: SecretStr
@@ -46,3 +36,7 @@ class TrainingSettings(PostgresSettings):
 class ServingSettings(PostgresSettings):
     postgres_ml_view_user: str
     postgres_ml_view_password: SecretStr
+
+    recommendations_addr: str = "0.0.0.0:50051"
+    recommendations_encoder_version: str
+    recommendations_db_timeout_ms: int = Field(default=400, ge=1)
