@@ -8,6 +8,7 @@ def create_postgres_engine(
     database: str,
     username: str,
     password: SecretStr,
+    **engine_params,
 ) -> Engine:
     url = URL.create(
         drivername="postgresql+psycopg",
@@ -23,4 +24,5 @@ def create_postgres_engine(
         pool_pre_ping=True,
         pool_size=5,
         max_overflow=5,
+        **engine_params,
     )

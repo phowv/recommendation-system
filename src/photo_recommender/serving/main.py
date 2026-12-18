@@ -1,30 +1,25 @@
 import logging
-from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from typing import cast
 
 import grpc
 from recommendations.v1 import recommendations_pb2_grpc as pb_grpc
-from sqlalchemy import URL, create_engine
 
 from photo_recommender.common.config import ServingSettings
+from photo_recommender.storage.postgres import create_postgres_engine
 
 from .repository import RecommendationRepository
 from .service import RecommendationService
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO)
-    settings = ServingSettings()
+    settings = ServingSettings() # pyright: ignore[reportCallIssue]
 
-    engine = create_engine(
-        URL.create(
-            "postgresql+psycopg",
-            username=settings.postgres_ml_view_user,
-            password=settings.postgres_ml_view_password.get_secret_value(),
-            host=settings.postgres_host,
-            port=settings.postgres_port,
-            database=settings.postgres_ml_db,
-        ),
+    engine = create_postgres_engine(
+        username=settings.postgres_ml_view_user,
+        password=settings.postgres_ml_view_password,
+        host=settings.postgres_host,
+        port=settings.postgres_port,
+        database=settings.postgres_ml_db,
         pool_pre_ping=True,
         pool_size=4,
         max_overflow=0,
